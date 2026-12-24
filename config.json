@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "business": {
+    "name": "Sample Cafe",
+    "tagline": "Made for Every Craving",
+    "subtitle": "Digital Menu & Online Ordering",
+    "introText": "Choose your favourites, add them to your cart and send your order to {businessName}.",
+    "noticeText": "Orders are sent to {businessName} on WhatsApp for confirmation. Prices are shown as printed in the menu. Delivery availability and charges will be confirmed by the cafe.",
+    "itemMeta": "{businessName}",
+    "address": "xyz road, Kharar, Mohali – 140301",
+    "footerNote": "",
+    "countryCode": "91",
+    "whatsappNumber": "9417535394",
+    "displayPhone": "9417535394",
+    "whatsappLabelPrefix": "WhatsApp:",
+    "callLabel": "Call Us",
+    "searchPlaceholder": "Search dishes...",
+    "emptySearchText": "No dishes found. Try another search."
+  },
+  "theme": {
+    "preset": "matcha-garden",
+    "fontStyle": "rounded",
+    "colors": {
+      "wine": "#2c5e3b",
+      "wine2": "#1b3d26",
+      "headerEnd": "#3f7d52",
+      "gold": "#d9e38d",
+      "tagline": "#eef5bf",
+      "cream": "#f6faf3",
+      "ink": "#1c2a1f",
+      "green": "#159b55",
+      "cardBg": "#ffffff",
+      "cardBorder": "#d2e2cc",
+      "noticeBg": "#ebf4dc",
+      "noticeBorder": "#c4d9a3",
+      "muted": "#566b5a",
+      "stepperBg": "#e3efdc",
+      "footerText": "#edf5e6"
+    }
+  },
+  "ordering": {
+    "currency": "₹",
+    "currencyPosition": "before",
+    "checkoutButtonText": "View Cart & Order →",
+    "submitButtonText": "Send Order on WhatsApp",
+    "emptyCartAlert": "Please add at least one dish to your cart.",
+    "orderTypes": [
+      {
+        "id": "dine-in",
+        "label": "Dine-In",
+        "enabled": true,
+        "requiresTable": false,
+        "requiresAddress": false
+      },
+      {
+        "id": "takeaway",
+        "label": "Takeaway",
+        "enabled": true,
+        "requiresTable": false,
+        "requiresAddress": false
+      },
+      {
+        "id": "delivery",
+        "label": "Home Delivery",
+        "enabled": false,
+        "requiresTable": false,
+        "requiresAddress": true
+      }
+    ],
+    "fields": {
+      "tableLabel": "Table number",
+      "tablePlaceholder": "Enter your table number",
+      "addressLabel": "Delivery address",
+      "addressPlaceholder": "House/Street, area, landmark",
+      "nameLabel": "Your name",
+      "namePlaceholder": "Name (optional)",
+      "nameRequired": false,
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "Your contact number",
+      "phoneRequired": false,
+      "notesLabel": "Special instructions",
+      "notesPlaceholder": "Less spicy, no onion, etc. (optional)"
+    },
+    "messageHeader": "Hello {businessName}! I would like to place an order:",
+    "messageFooter": "Please confirm my order and availability. Thank you!"
+  },
+  "features": {
+    "showCallButton": false,
+    "showSubtitle": false,
+    "showNotice": true,
+    "showDietaryFilters": true,
+    "showDescriptions": true,
+    "showCopyOrderButton": true,
+    "showModalQuantityControls": true,
+    "persistCart": true,
+    "showConfigLink": false
+  },
+  "categories": [
+    {
+      "id": "salads",
+      "name": "Salads",
+      "items": [
+        {
+          "id": "salads-2",
+          "name": "Chicken Caesar Salad",
+          "price": 170,
+          "diet": "non-veg"
+        },
+        {
+          "id": "salads-3",
+          "name": "Maxican Salad",
+          "price": 150,
+          "diet": "veg"
+        },
+        {
+          "id": "salads-1",
+          "name": "Sprouts Chat",
+          "price": 100,
+          "available": true,
+          "diet": "veg"
+        },
+        {
+          "id": "salads-4",
+          "name": "Chicken Cream Salad",
+          "price": 150,
+          "diet": "non-veg"
+        },
+        {
+          "id": "salads-5",
+          "name": "Peanut Masala",
+          "price": 160,
+          "diet": "veg"
+        }
+      ]
+    },
+    {
+      "id": "rolls",
+      "name": "Rolls",
+      "items": [
+        {
+          "id": "rolls-1",
+          "name": "Chicken Malai Roll",
+          "price": 170,
+          "diet": "non-veg"
+        },
+        {
+          "id": "rolls-2",
+          "name": "Tandoori Chicken Roll",
+          "price": 155,
+          "diet": "non-veg"
+        },
+        {
+          "id": "rolls-3",
+          "name": "Chicken Masala Roll",
+          "price": 150,
+          "diet": "non-veg"
+        },
+        {
+          "id": "rolls-4",
+          "name": "Chicken Cheese Roll",
+          "price": 170,
+          "diet": "non-veg"
+        },
+        {
+          "id": "rolls-8",
+          "name": "Paneer Spicy Roll",
+          "price": 100,
+          "diet": "veg"
+        },
+        {
+          "id": "rolls-9",
+          "name": "Aloo Roll",
+          "price": 50,
+          "diet": "veg"
+        },
+        {
+          "id": "rolls-11",
+          "name": "Mushroom Masala Roll",
+          "price": 90,
+          "diet": "veg"
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "name": "Burgers",
+      "items": [
+        {
+          "id": "burgers-1",
+          "name": "Crunchy Paneer Burger",
+          "price": 120,
+          "diet": "veg"
+        },
+        {
+          "id": "burgers-2",
+          "name": "Classic Aloo Burger",
+          "price": 55,
+          "diet": "veg"
+        },
+        {
+          "id": "burgers-3",
+          "name": "Egg Burger",
+          "price": 60,
+          "diet": "non-veg"
+        },
+        {
+          "id": "burgers-4",
+          "name": "Chicken Salami Burger",
+          "price": 70,
+          "diet": "non-veg"
+        },
+        {
+          "id": "burgers-5",
+          "name": "Crunchy Chicken Burger",
+          "price": 130,
+          "diet": "non-veg"
+        }
+      ]
+    }
+  ]
+}

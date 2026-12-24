@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#74101b" />
+  <meta name="description" content="Digital menu and online WhatsApp ordering storefront." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2374101b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='18' fill='%23f5c85b'%3EM%3C/text%3E%3C/svg%3E" />
+  <title>Digital Menu &amp; Online Ordering</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div id="previewBanner" class="preview-banner" hidden>
+    <span id="previewBannerText">Previewing unsaved changes from Config Studio</span>
+    <a href="/" id="exitPreviewLink">Exit Preview</a>
+  </div>
+
+  <header id="siteHeader">
+    <h1 id="bizName">Cornerstone Cafe</h1>
+    <div id="bizTagline" class="tag">Fresh Flavors, Every Day.</div>
+    <div id="bizSubtitle" class="subtitle">Digital Menu &amp; Online Ordering</div>
+    <div class="header-actions">
+      <a id="waLink" class="cta-wa" href="#" target="_blank" rel="noopener">WhatsApp: 98765 43210</a>
+      <a id="callLink" class="cta-call" href="#">Call Us</a>
+    </div>
+  </header>
+
+  <main>
+    <p id="bizIntro" class="intro">
+      <strong>Choose your favourites, add them to your cart and send your order to Cornerstone Cafe.</strong>
+    </p>
+
+    <div id="bizNotice" class="notice">
+      Orders are sent to Cornerstone Cafe on WhatsApp for confirmation. Prices are shown as printed in the menu. Delivery availability and charges will be confirmed by the cafe.
+    </div>
+
+    <div class="toolbar">
+      <div class="search-row">
+        <input
+          id="searchInput"
+          class="search"
+          type="search"
+          placeholder="Search dishes..."
+          aria-label="Search dishes"
+          autocomplete="off"
+        />
+        <div id="dietaryFilters" class="dietary-filters" hidden>
+          <button type="button" class="diet-pill active" data-diet="all">All</button>
+          <button type="button" class="diet-pill" data-diet="veg">
+            <span class="diet-dot veg" aria-hidden="true"></span>Veg
+          </button>
+          <button type="button" class="diet-pill" data-diet="non-veg">
+            <span class="diet-dot non-veg" aria-hidden="true"></span>Non-Veg
+          </button>
+        </div>
+      </div>
+
+      <div class="tabs" id="categoryTabs" role="tablist" aria-label="Menu categories"></div>
+    </div>
+
+    <div id="menuContainer"></div>
+  </main>
+
+  <footer id="siteFooter">
+    <div id="footerName" class="footer-name">Cornerstone Cafe</div>
+    <div id="footerAddress" class="footer-line">123 Market Street, Central District – 100001</div>
+    <div id="footerPhone" class="footer-line">WhatsApp: 98765 43210</div>
+    <div id="footerNote" class="footer-note" hidden></div>
+    <div id="footerConfigLink" class="footer-config" hidden>
+      <a href="./admin.html">Customize Menu &amp; Settings</a>
+    </div>
+  </footer>
+
+  <div class="bottom" aria-live="polite">
+    <div class="bottom-inner">
+      <div class="bottom-summary">
+        <strong id="cartCount">0 items · ₹0</strong>
+        <small>Cart total</small>
+      </div>
+      <button type="button" id="checkoutBtn" class="checkout">View Cart &amp; Order →</button>
+    </div>
+  </div>
+
+  <dialog id="cartDialog" aria-labelledby="cartDialogTitle">
+    <div class="modal-head">
+      <h3 id="cartDialogTitle">Your Cart</h3>
+      <button type="button" id="closeDialogBtn" class="modal-close" aria-label="Close cart">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div id="cartLines" class="cart-lines"></div>
+      <div class="cart-total-row">
+        <button type="button" id="clearCartBtn" class="clear-cart-btn">Clear cart</button>
+        <div id="cartTotal" class="cart-total">Total: ₹0</div>
+      </div>
+
+      <form id="orderForm">
+        <div class="field">
+          <label for="orderType">Order type</label>
+          <select id="orderType" name="orderType" required></select>
+        </div>
+
+        <div class="field" id="tableField">
+          <label for="tableNumber" id="tableLabel">Table number</label>
+          <input id="tableNumber" name="tableNumber" type="text" placeholder="Enter your table number" />
+        </div>
+
+        <div class="field" id="addressField" hidden>
+          <label for="deliveryAddress" id="addressLabel">Delivery address</label>
+          <textarea id="deliveryAddress" name="deliveryAddress" rows="2" placeholder="House/Street, area, landmark"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="customerName" id="nameLabel">Your name</label>
+          <input id="customerName" name="customerName" type="text" placeholder="Name (optional)" />
+        </div>
+
+        <div class="field">
+          <label for="customerPhone" id="phoneLabel">Phone number</label>
+          <input id="customerPhone" name="customerPhone" type="tel" placeholder="Your contact number" />
+        </div>
+
+        <div class="field">
+          <label for="orderNotes" id="notesLabel">Special instructions</label>
+          <textarea id="orderNotes" name="orderNotes" rows="2" placeholder="Less spicy, no onion, etc. (optional)"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" id="submitOrderBtn" class="primary">Send Order on WhatsApp</button>
+          <button type="button" id="copyOrderBtn" class="secondary-action" hidden>Copy Order Text</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

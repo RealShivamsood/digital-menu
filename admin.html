@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#74101b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2374101b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='800' font-size='18' fill='%23f5c85b'%3EC%3C/text%3E%3C/svg%3E" />
+  <title>Config Studio — Digital Menu Builder</title>
+  <link rel="stylesheet" href="./admin.css" />
+</head>
+<body>
+  <header class="studio-top">
+    <div class="studio-brand">
+      <h1>Menu Config Studio</h1>
+      <span id="unsavedBadge" class="status-pill">Ready</span>
+    </div>
+    <div class="studio-actions">
+      <button type="button" id="togglePreviewBtn" class="btn btn-outline mobile-only">Preview</button>
+      <button type="button" id="openPreviewTabBtn" class="btn btn-outline">Preview ↗</button>
+    </div>
+  </header>
+
+  <div class="mobile-mode-bar" role="tablist" aria-label="Editor view mode">
+    <button type="button" id="modeEditBtn" class="mode-btn active" role="tab" aria-selected="true">Edit Menu</button>
+    <button type="button" id="modePreviewBtn" class="mode-btn" role="tab" aria-selected="false">Live Preview</button>
+  </div>
+
+  <div class="studio-layout">
+    <aside class="editor-pane" id="editorPane">
+      <nav class="studio-tabs" role="tablist" aria-label="Configuration sections">
+        <button type="button" class="s-tab active" data-tab="business">Business</button>
+        <button type="button" class="s-tab" data-tab="theme">Theme</button>
+        <button type="button" class="s-tab" data-tab="ordering">Ordering</button>
+        <button type="button" class="s-tab" data-tab="menu">Menu</button>
+        <button type="button" class="s-tab" data-tab="export">Export</button>
+      </nav>
+
+      <div class="editor-scroll">
+        <!-- BUSINESS TAB -->
+        <section class="tab-panel active" id="panel-business">
+          <div class="panel-intro">
+            <h2>Business Details</h2>
+            <p>Update the name, phone, WhatsApp number, and text shown to customers.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="b-name">Business name</label>
+              <input id="b-name" type="text" placeholder="e.g., Espresso House" />
+            </div>
+            <div class="field span-2">
+              <label for="b-tagline">Tagline</label>
+              <input id="b-tagline" type="text" placeholder="e.g., Fresh Flavors, Every Day." />
+            </div>
+            <div class="field span-2">
+              <label for="b-subtitle">Header subtitle</label>
+              <input id="b-subtitle" type="text" placeholder="Digital Menu & Online Ordering" />
+            </div>
+            <div class="field">
+              <label for="b-countryCode">Country code (digits only)</label>
+              <input id="b-countryCode" type="text" placeholder="91" />
+            </div>
+            <div class="field">
+              <label for="b-whatsappNumber">WhatsApp number (digits only)</label>
+              <input id="b-whatsappNumber" type="text" placeholder="9876543210" />
+            </div>
+            <div class="field">
+              <label for="b-displayPhone">Display phone text</label>
+              <input id="b-displayPhone" type="text" placeholder="98765 43210" />
+            </div>
+            <div class="field">
+              <label for="b-whatsappLabelPrefix">WhatsApp button prefix</label>
+              <input id="b-whatsappLabelPrefix" type="text" placeholder="WhatsApp:" />
+            </div>
+            <div class="field">
+              <label for="b-callLabel">Call button label</label>
+              <input id="b-callLabel" type="text" placeholder="Call Us" />
+            </div>
+            <div class="field">
+              <label for="b-itemMeta">Card subtitle (item meta)</label>
+              <input id="b-itemMeta" type="text" placeholder="Leave blank to hide" />
+            </div>
+            <div class="field span-2">
+              <label for="b-introText">Intro headline</label>
+              <input id="b-introText" type="text" />
+            </div>
+            <div class="field span-2">
+              <label for="b-noticeText">Notice banner text</label>
+              <textarea id="b-noticeText" rows="3"></textarea>
+            </div>
+            <div class="field span-2">
+              <label for="b-address">Address (footer)</label>
+              <input id="b-address" type="text" />
+            </div>
+            <div class="field span-2">
+              <label for="b-footerNote">Extra footer note (optional)</label>
+              <input id="b-footerNote" type="text" placeholder="e.g., Open daily 10 AM – 11 PM" />
+            </div>
+            <div class="field">
+              <label for="b-searchPlaceholder">Search placeholder</label>
+              <input id="b-searchPlaceholder" type="text" />
+            </div>
+            <div class="field">
+              <label for="b-emptySearchText">No-results message</label>
+              <input id="b-emptySearchText" type="text" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h3>Display Toggles</h3>
+          <div class="toggle-list">
+            <label class="toggle-row"><input id="f-showCallButton" type="checkbox" /> <span>Show "Call Us" button in header</span></label>
+            <label class="toggle-row"><input id="f-showSubtitle" type="checkbox" /> <span>Show subtitle under tagline</span></label>
+            <label class="toggle-row"><input id="f-showNotice" type="checkbox" /> <span>Show notice banner</span></label>
+            <label class="toggle-row"><input id="f-showDietaryFilters" type="checkbox" /> <span>Show Veg / Non-Veg filter pills (when items have tags)</span></label>
+            <label class="toggle-row"><input id="f-showDescriptions" type="checkbox" /> <span>Show item descriptions on cards</span></label>
+            <label class="toggle-row"><input id="f-showCopyOrderButton" type="checkbox" /> <span>Show "Copy Order Text" button in cart</span></label>
+            <label class="toggle-row"><input id="f-showModalQuantityControls" type="checkbox" /> <span>Show − / + steppers inside cart modal</span></label>
+            <label class="toggle-row"><input id="f-persistCart" type="checkbox" /> <span>Remember customer cart across reloads</span></label>
+            <label class="toggle-row"><input id="f-showConfigLink" type="checkbox" /> <span>Show "Customize Menu" link in footer</span></label>
+          </div>
+        </section>
+
+        <!-- THEME TAB -->
+        <section class="tab-panel" id="panel-theme">
+          <div class="panel-intro">
+            <h2>Theme &amp; Colors</h2>
+            <p>Pick a ready-made palette for any type of business or fine-tune individual colors.</p>
+          </div>
+
+          <h3>One-Click Presets</h3>
+          <div class="preset-grid" id="presetGrid"></div>
+
+          <div class="divider"></div>
+          <div class="field">
+            <label for="t-fontStyle">Typography style</label>
+            <select id="t-fontStyle">
+              <option value="system">System Clean (Default — Classic)</option>
+              <option value="serif">Classic Serif (Fine Dining / Bakery)</option>
+              <option value="rounded">Warm Rounded (Juice Bar / Desserts)</option>
+              <option value="editorial">Crisp Editorial (Modern Bistro)</option>
+            </select>
+          </div>
+
+          <div class="divider"></div>
+          <h3>Custom Colors</h3>
+          <div class="color-grid" id="colorGrid"></div>
+        </section>
+
+        <!-- ORDERING TAB -->
+        <section class="tab-panel" id="panel-ordering">
+          <div class="panel-intro">
+            <h2>Ordering &amp; WhatsApp</h2>
+            <p>Configure currency, fulfillment modes, checkout fields, and the WhatsApp message template.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="o-currency">Currency symbol</label>
+              <input id="o-currency" type="text" placeholder="₹, $, €, £" />
+            </div>
+            <div class="field">
+              <label for="o-currencyPosition">Symbol position</label>
+              <select id="o-currencyPosition">
+                <option value="before">Before amount (₹150)</option>
+                <option value="after">After amount (150 INR)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="o-checkoutButtonText">Bottom bar button text</label>
+              <input id="o-checkoutButtonText" type="text" />
+            </div>
+            <div class="field">
+              <label for="o-submitButtonText">Modal submit button text</label>
+              <input id="o-submitButtonText" type="text" />
+            </div>
+            <div class="field span-2">
+              <label for="o-emptyCartAlert">Empty cart message</label>
+              <input id="o-emptyCartAlert" type="text" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h3>Order Types</h3>
+          <div id="orderTypesList" class="order-types-list"></div>
+
+          <div class="divider"></div>
+          <h3>Checkout Form Labels</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="of-tableLabel">Table field label</label>
+              <input id="of-tableLabel" type="text" />
+            </div>
+            <div class="field">
+              <label for="of-tablePlaceholder">Table placeholder</label>
+              <input id="of-tablePlaceholder" type="text" />
+            </div>
+            <div class="field">
+              <label for="of-addressLabel">Address field label</label>
+              <input id="of-addressLabel" type="text" />
+            </div>
+            <div class="field">
+              <label for="of-addressPlaceholder">Address placeholder</label>
+              <input id="of-addressPlaceholder" type="text" />
+            </div>
+            <div class="field">
+              <label for="of-nameLabel">Name label</label>
+              <input id="of-nameLabel" type="text" />
+            </div>
+            <div class="field">
+              <label for="of-namePlaceholder">Name placeholder</label>
+              <input id="of-namePlaceholder" type="text" />
+            </div>
+            <div class="field span-2">
+              <label class="toggle-row"><input id="of-nameRequired" type="checkbox" /> <span>Require customer name</span></label>
+            </div>
+            <div class="field">
+              <label for="of-phoneLabel">Phone label</label>
+              <input id="of-phoneLabel" type="text" />
+            </div>
+            <div class="field">
+              <label for="of-phonePlaceholder">Phone placeholder</label>
+              <input id="of-phonePlaceholder" type="text" />
+            </div>
+            <div class="field span-2">
+              <label class="toggle-row"><input id="of-phoneRequired" type="checkbox" /> <span>Require customer phone</span></label>
+            </div>
+            <div class="field">
+              <label for="of-notesLabel">Notes label</label>
+              <input id="of-notesLabel" type="text" />
+            </div>
+            <div class="field">
+              <label for="of-notesPlaceholder">Notes placeholder</label>
+              <input id="of-notesPlaceholder" type="text" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <h3>WhatsApp Message Template</h3>
+          <div class="field">
+            <label for="o-messageHeader">Message opening line (use <code>{businessName}</code>)</label>
+            <input id="o-messageHeader" type="text" />
+          </div>
+          <div class="field">
+            <label for="o-messageFooter">Message closing line</label>
+            <input id="o-messageFooter" type="text" />
+          </div>
+        </section>
+
+        <!-- MENU TAB -->
+        <section class="tab-panel" id="panel-menu">
+          <div class="panel-intro">
+            <h2>Menu Manager</h2>
+            <p id="menuStats">25 categories · 208 items</p>
+          </div>
+
+          <div class="menu-toolbar">
+            <button type="button" id="addCategoryBtn" class="btn btn-primary btn-sm">+ Add Category</button>
+            <button type="button" id="importCsvBtn" class="btn btn-outline btn-sm">Import CSV</button>
+            <button type="button" id="exportCsvBtn" class="btn btn-outline btn-sm">Export CSV</button>
+            <input id="csvFileInput" type="file" accept=".csv,text/csv" hidden />
+          </div>
+
+          <div class="menu-split">
+            <div class="cat-sidebar">
+              <div id="catList" class="cat-list"></div>
+            </div>
+            <div class="item-editor-col">
+              <div id="activeCatHeader" class="active-cat-header"></div>
+              <div id="itemQuickActions" class="item-quick-actions"></div>
+              <input id="adminItemSearch" class="admin-search" type="search" placeholder="Filter items in this category..." />
+              <div id="itemsList" class="items-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXPORT & HOST TAB -->
+        <section class="tab-panel" id="panel-export">
+          <div class="panel-intro">
+            <h2>Export &amp; Host</h2>
+            <p>Download config files for static hosting, import an existing config, or generate a shareable preview link.</p>
+          </div>
+
+          <div class="action-card">
+            <h3>Save &amp; Download Files</h3>
+            <p>Export a standalone <code>config.json</code> or <code>config.js</code> copy for backups or static hosting.</p>
+            <div class="btn-row">
+              <button type="button" id="dlJsonBtn2" class="btn btn-outline">Download config.json</button>
+              <button type="button" id="dlJsBtn" class="btn btn-outline">Download config.js</button>
+              <button type="button" id="copyJsonBtn" class="btn btn-outline">Copy JSON</button>
+            </div>
+          </div>
+
+          <div class="action-card">
+            <h3>Import or Switch Business</h3>
+            <p>Load a saved <code>config.json</code> file or try one of the bundled sample businesses.</p>
+            <div class="btn-row">
+              <button type="button" id="importJsonBtn" class="btn btn-outline">Import config.json</button>
+              <input id="jsonFileInput" type="file" accept=".json,application/json" hidden />
+              <button type="button" id="loadEspressoBtn" class="btn btn-outline">Load Sample: Espresso House</button>
+              <button type="button" id="loadSpiceBtn" class="btn btn-outline">Load Sample: Spice Kitchen</button>
+              <button type="button" id="resetDefaultBtn" class="btn btn-danger-outline">Reset to Default Sample</button>
+            </div>
+          </div>
+
+          <div class="action-card">
+            <h3>Instant Shareable Preview Link</h3>
+            <p>Packs your entire config into the URL hash so anyone can preview it with zero redeploy.</p>
+            <div class="btn-row">
+              <button type="button" id="genShareLinkBtn" class="btn btn-primary">Generate Share Link</button>
+            </div>
+            <div id="shareLinkBox" class="share-link-box" hidden>
+              <input id="shareLinkInput" type="text" readonly />
+              <button type="button" id="copyShareLinkBtn" class="btn btn-outline btn-sm">Copy</button>
+            </div>
+            <small id="shareLinkHint" class="hint"></small>
+          </div>
+
+          <div class="action-card">
+            <h3>Host for Free (Zero Backend)</h3>
+            <ol class="host-steps">
+              <li><strong>Netlify Drop:</strong> Go to <code>app.netlify.com/drop</code> and drag this folder in. Live HTTPS URL in 30 seconds.</li>
+              <li><strong>GitHub Pages:</strong> Push this folder to a GitHub repo → Settings → Pages → Deploy from main branch.</li>
+              <li><strong>Cloudflare Pages / Vercel:</strong> Connect your repo with no build command and output directory <code>/</code>.</li>
+              <li><strong>Live Google Sheets Sync (Optional):</strong> Publish a Google Sheet (columns: <code>Category, Name, Price, Description, Diet, Available</code>) as CSV, then share <code>index.html?config=YOUR_CSV_URL</code> so owners edit prices in Sheets without redeploying!</li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </aside>
+
+    <section class="preview-pane" id="previewPane" aria-label="Live storefront preview">
+      <div class="preview-toolbar">
+        <span class="preview-title">Live Preview</span>
+        <div class="viewport-switch">
+          <button type="button" class="vp-btn active" data-vp="desktop">Desktop</button>
+          <button type="button" class="vp-btn" data-vp="mobile">Mobile (390px)</button>
+        </div>
+      </div>
+      <div class="preview-frame-wrap" id="previewFrameWrap">
+        <iframe id="previewFrame" src="./index.html?preview=live" title="Storefront Live Preview"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <div class="mobile-sticky-bar" aria-label="Quick mobile actions">
+    <button type="button" id="mobilePreviewToggleBtn" class="btn btn-outline">Preview</button>
+  </div>
+
+  <div id="adminToast" class="admin-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
