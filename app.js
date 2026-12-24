@@ -240,7 +240,7 @@
     // 6. Hosted /config.json (skip fetch on file:// to avoid CORS noise)
     if (window.location.protocol !== "file:") {
       try {
-        const res = await fetch("/config.json?v=" + Date.now(), { cache: "no-store" });
+        const res = await fetch("./config.json?v=" + Date.now(), { cache: "no-store" });
         if (res.ok) {
           const json = await res.json();
           return normalizeConfig(json);
