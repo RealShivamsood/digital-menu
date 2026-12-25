@@ -1,17 +1,17 @@
 {
   "version": 1,
   "business": {
-    "name": "Sample Cafe",
-    "tagline": "Made for Every Craving",
+    "name": "Sub dot com",
+    "tagline": "Quality is our main ingredient ",
     "subtitle": "Digital Menu & Online Ordering",
     "introText": "Choose your favourites, add them to your cart and send your order to {businessName}.",
-    "noticeText": "Orders are sent to {businessName} on WhatsApp for confirmation. Prices are shown as printed in the menu. Delivery availability and charges will be confirmed by the cafe.",
+    "noticeText": "Orders are sent to {Sub dot com} on WhatsApp for confirmation. Prices are shown as printed in the menu. Delivery availability and charges will be confirmed by the cafe.",
     "itemMeta": "{businessName}",
-    "address": "xyz road, Kharar, Mohali – 140301",
+    "address": "Sunny enclave , airport road , Opposite gopal sweets ",
     "footerNote": "",
     "countryCode": "91",
-    "whatsappNumber": "9417535394",
-    "displayPhone": "9417535394",
+    "whatsappNumber": "9115659237",
+    "displayPhone": "9115659237",
     "whatsappLabelPrefix": "WhatsApp:",
     "callLabel": "Call Us",
     "searchPlaceholder": "Search dishes...",
@@ -47,9 +47,9 @@
     "orderTypes": [
       {
         "id": "dine-in",
-        "label": "Dine-In",
+        "label": "Car Dine-In",
         "enabled": true,
-        "requiresTable": false,
+        "requiresTable": true,
         "requiresAddress": false
       },
       {
@@ -61,34 +61,34 @@
       },
       {
         "id": "delivery",
-        "label": "Home Delivery",
-        "enabled": false,
+        "label": "Dine in ",
+        "enabled": true,
         "requiresTable": false,
-        "requiresAddress": true
+        "requiresAddress": false
       }
     ],
     "fields": {
-      "tableLabel": "Table number",
-      "tablePlaceholder": "Enter your table number",
+      "tableLabel": "Car number",
+      "tablePlaceholder": "Enter your car number",
       "addressLabel": "Delivery address",
       "addressPlaceholder": "House/Street, area, landmark",
       "nameLabel": "Your name",
       "namePlaceholder": "Name (optional)",
       "nameRequired": false,
       "phoneLabel": "Phone number",
-      "phonePlaceholder": "Your contact number",
+      "phonePlaceholder": "Your contact number ( optional )",
       "phoneRequired": false,
       "notesLabel": "Special instructions",
       "notesPlaceholder": "Less spicy, no onion, etc. (optional)"
     },
-    "messageHeader": "Hello {businessName}! I would like to place an order:",
+    "messageHeader": "Hello {Sub dot com}! I would like to place an order:",
     "messageFooter": "Please confirm my order and availability. Thank you!"
   },
   "features": {
-    "showCallButton": false,
-    "showSubtitle": false,
+    "showCallButton": true,
+    "showSubtitle": true,
     "showNotice": true,
-    "showDietaryFilters": true,
+    "showDietaryFilters": false,
     "showDescriptions": true,
     "showCopyOrderButton": true,
     "showModalQuantityControls": true,
@@ -97,123 +97,122 @@
   },
   "categories": [
     {
-      "id": "salads",
-      "name": "Salads",
+      "id": "subs-1",
+      "name": "Subs",
       "items": [
         {
-          "id": "salads-2",
-          "name": "Chicken Caesar Salad",
-          "price": 170,
-          "diet": "non-veg"
-        },
-        {
-          "id": "salads-3",
-          "name": "Maxican Salad",
-          "price": 150,
-          "diet": "veg"
-        },
-        {
-          "id": "salads-1",
-          "name": "Sprouts Chat",
-          "price": 100,
-          "available": true,
-          "diet": "veg"
-        },
-        {
-          "id": "salads-4",
-          "name": "Chicken Cream Salad",
-          "price": 150,
-          "diet": "non-veg"
-        },
-        {
-          "id": "salads-5",
-          "name": "Peanut Masala",
-          "price": 160,
-          "diet": "veg"
-        }
-      ]
-    },
-    {
-      "id": "rolls",
-      "name": "Rolls",
-      "items": [
-        {
-          "id": "rolls-1",
-          "name": "Chicken Malai Roll",
-          "price": 170,
-          "diet": "non-veg"
-        },
-        {
-          "id": "rolls-2",
-          "name": "Tandoori Chicken Roll",
-          "price": 155,
-          "diet": "non-veg"
-        },
-        {
-          "id": "rolls-3",
-          "name": "Chicken Masala Roll",
-          "price": 150,
-          "diet": "non-veg"
-        },
-        {
-          "id": "rolls-4",
-          "name": "Chicken Cheese Roll",
-          "price": 170,
-          "diet": "non-veg"
-        },
-        {
-          "id": "rolls-8",
-          "name": "Paneer Spicy Roll",
-          "price": 100,
-          "diet": "veg"
-        },
-        {
-          "id": "rolls-9",
-          "name": "Aloo Roll",
-          "price": 50,
-          "diet": "veg"
-        },
-        {
-          "id": "rolls-11",
-          "name": "Mushroom Masala Roll",
+          "id": "veggie-delight-1",
+          "name": "Veggie Delight",
           "price": 90,
-          "diet": "veg"
+          "available": true
+        },
+        {
+          "id": "aloo-tikki-2",
+          "name": "Aloo Tikki",
+          "price": 100,
+          "available": true
+        },
+        {
+          "id": "paneer-tikka-3",
+          "name": "Paneer Tikka",
+          "price": 120,
+          "available": true
+        },
+        {
+          "id": "double-cheese-paneer-tikka-4",
+          "name": "Double Cheese Paneer Tikka",
+          "price": 140,
+          "available": true
+        },
+        {
+          "id": "boss-sub-signature-5",
+          "name": "Boss Sub (Signature)",
+          "price": 160,
+          "available": true
         }
       ]
     },
     {
-      "id": "burgers",
+      "id": "wraps-3",
+      "name": "Wraps",
+      "items": [
+        {
+          "id": "veg-wrap-8",
+          "name": "Veggie Wrap",
+          "price": 60,
+          "available": true
+        },
+        {
+          "id": "crispy-tikki-9",
+          "name": "Crispy Tikki",
+          "price": 70,
+          "available": true
+        },
+        {
+          "id": "makhani-wrap-10",
+          "name": "Makhani Wrap",
+          "price": 80,
+          "available": true
+        },
+        {
+          "id": "paneer-tikka-wrap-11",
+          "name": "Paneer Tikka Wrap",
+          "price": 80,
+          "available": true
+        },
+        {
+          "id": "cheesy-paneer-wrap-12",
+          "name": "Cheesy Paneer Wrap",
+          "price": 90,
+          "available": true
+        },
+        {
+          "id": "all-in-one-wrap-13",
+          "name": "All-in-One Wrap",
+          "price": 110,
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "burgers-5",
       "name": "Burgers",
       "items": [
         {
-          "id": "burgers-1",
-          "name": "Crunchy Paneer Burger",
-          "price": 120,
-          "diet": "veg"
-        },
-        {
-          "id": "burgers-2",
-          "name": "Classic Aloo Burger",
-          "price": 55,
-          "diet": "veg"
-        },
-        {
-          "id": "burgers-3",
-          "name": "Egg Burger",
+          "id": "pizza-burger-16",
+          "name": "Pizza Burger",
           "price": 60,
-          "diet": "non-veg"
+          "available": true
         },
         {
-          "id": "burgers-4",
-          "name": "Chicken Salami Burger",
+          "id": "aloo-tikki-burger-17",
+          "name": "Aloo Tikki Burger",
+          "price": 50,
+          "available": true
+        },
+        {
+          "id": "makhani-burger-18",
+          "name": "Makhani Burger",
+          "price": 60,
+          "available": true
+        },
+        {
+          "id": "paneer-tikka-burger-19",
+          "name": "Paneer Tikka Burger",
           "price": 70,
-          "diet": "non-veg"
+          "available": true
         },
         {
-          "id": "burgers-5",
-          "name": "Crunchy Chicken Burger",
-          "price": 130,
-          "diet": "non-veg"
+          "id": "cheesy-paneer-burger-20",
+          "name": "Cheesy Paneer Burger",
+          "price": 80,
+          "available": true
+        },
+        {
+          "id": "all-in-one-burger-21",
+          "name": "All-in-One Burger",
+          "price": 100,
+          "available": true
         }
       ]
     }
